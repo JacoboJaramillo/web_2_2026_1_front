@@ -1,0 +1,38 @@
+<h2 class="text-center">
+    Lista de usuarios
+</h2>
+
+<div class="container">
+<div class="row">
+    <div class="card shadow-sm py-3">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col"></th>
+                <th scope="col">Nombre Completo</th>
+                <th scope="col">Email</th>
+                <th scope="col">Genero</th>
+                <th scope="col">Telefono</th>
+                <th scope="col">Pais</th>
+            </tr>
+        </thead>
+        
+    @for(user of exampleApi; track user.id){
+        
+      <tr>
+        
+        <td>
+        <img class="rounded-circle" [src]="user.picture.thumbnail" width="50">
+        </td> 
+        <td>{{user.name.title}} {{user.name.first}} {{user.name.last}} </td>
+        <td>{{user.email}}</td>
+        <td>{{user.gender}}</td>
+        <td>{{user.phone}}</td>
+        <td>{{user.location.country}}</td>
+        <td><button class="btn btn-outline-danger btn-sm me-2">Eliminar</button> <button class="btn btn-outline-success btn-sm">Visualizar</button></td>
+      </tr>
+    }
+    </table>
+   </div> 
+</div>
+</div>
